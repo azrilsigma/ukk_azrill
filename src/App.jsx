@@ -1,191 +1,163 @@
+import { useNavigate } from "react-router-dom";
+
 export default function App() {
-  const DisplayCardBerita = () => {
+  const navigate = useNavigate();
+
+  const DisplayCardBerita = ({ judul, deskripsi, foto }) => {
     return (
-      <div className="card bg-base-100 w-96 shadow-sm">
+      <div className="card bg-base-100 w-96 shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
         <figure>
-          <img
-            src="https://i.ytimg.com/vi/G31setbrPNU/maxresdefault.jpg"
-            alt="Berita 1"
-          />
+          <img src={foto} alt="Berita 1" className="rounded-t-xl" />
         </figure>
         <div className="card-body">
-          <h2 className="card-title ">Prabowo Bicara Penguatan Ekonomi</h2>
-          <p className="line-clamp-3">
-            Presiden Prabowo Subianto, Menko Perekonomian Airlangga Hartarto dan
-            Menteri Keuangan Sri Mulyani Bicara Penguatan Ekonomi Indonesia di
-            Tengah Perang Tarif Dagang yang dikeluarkan Presiden Prabowo.
-          </p>
+          <h2 className="card-title">{judul}</h2>
+          <p className="line-clamp-3">{deskripsi}</p>
           <div className="card-actions justify-end">
-            <button className="btn btn-primary">Selengkapnya</button>
+            <button className="btn bg-black text-white btn-sm hover:bg-gray-800 transition-transform hover:scale-105">
+              Selengkapnya
+            </button>
           </div>
         </div>
       </div>
     );
   };
 
-  const DisplayCardGaleri = () => {
+  const Card = ({ jumlah = 0, nama }) => {
     return (
-      <div className=" bg-base-100 w-96 shadow-sm">
+      <div className="statistik-siswa shadow-lg p-5 rounded-xl bg-white hover:bg-gray-50 transition-all duration-300">
+        <h1 className="font-bold text-sm">{nama}</h1>
+        <h1 className="text-4xl font-bold text-black">{jumlah}</h1>
+      </div>
+    );
+  };
+
+  const DisplayCardGaleri = ({ Galeri }) => {
+    return (
+      <div className="bg-base-100 w-96 shadow-md rounded-xl overflow-hidden hover:scale-105 transition-transform duration-300">
         <figure>
-          <img
-            src="https://i.ytimg.com/vi/G31setbrPNU/maxresdefault.jpg"
-            alt="Shoes"
-            className="rounded-xl"
-          />
+          <img src={Galeri} alt="Galeri" className="w-full h-60 object-cover" />
         </figure>
       </div>
     );
   };
+
   return (
     <>
       {/* Navbar */}
-      <section className="navbar bg-base-100 shadow-sm">
+      <nav className="navbar bg-base-100 shadow-md sticky top-0 z-50">
         <div className="navbar-start">
+          {/* Mobile Menu */}
           <div className="dropdown">
-            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+            <label tabIndex={0} className="btn btn-ghost lg:hidden">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                className="h-5 w-5"
+                className="h-6 w-6"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
               >
-                {" "}
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   strokeWidth="2"
                   d="M4 6h16M4 12h8m-8 6h16"
-                />{" "}
+                />
               </svg>
-            </div>
+            </label>
             <ul
               tabIndex={0}
-              className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow"
             >
+              <li><a onClick={() => navigate("/")}>Beranda</a></li>
+              <li><a onClick={() => navigate("/Profil")}>Profil Sekolah</a></li>
               <li>
-                <a>Beranda</a>
+                <details>
+                  <summary>Ekstrakurikuler</summary>
+                  <ul className="p-2">
+                    <li><a>Pramuka</a></li>
+                    <li><a>Rohis</a></li>
+                  </ul>
+                </details>
               </li>
-              <li>
-                <a>Profil Sekolah</a>
-              </li>
-              <li>
-                <a>Ekstrakulikuler</a>
-                <ul className="p-2">
-                  <li>
-                    <a>....</a>
-                  </li>
-                  <li>
-                    <a>....</a>
-                  </li>
-                </ul>
-              </li>
-              <li>
-                <a>Galeri</a>
-              </li>
+              <li><a>Galeri</a></li>
             </ul>
           </div>
+
+          {/* Logo */}
           <img
             src="https://lh6.googleusercontent.com/proxy/J0uUgN9rljxwFf9UmlAP1z5COJfb0t5Y5DMSdr5AhvayemVcRVMF8PAbUOEM-4nwGnCZsNm6Vy4X2ppOnx0SKyU"
             alt="logo-smk-4-tasikmalaya"
-            className="w-10 h-10 rounded-full"
+            className="w-12 h-12 rounded-full shadow-md"
           />
-          <a className="btn btn-ghost text-xl">SMK NEGERI 4 TASIKMALAYA</a>
+          <a className="btn btn-ghost text-lg font-bold normal-case">
+            SMK Negeri 4 Tasikmalaya
+          </a>
         </div>
+
+        {/* Desktop Menu */}
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-1">
-            <li>
-              <a>Beranda</a>
-            </li>
-            <li>
-              <a>Profil Sekolah</a>
-            </li>
+          <ul className="menu menu-horizontal px-1 font-medium">
+            <li><a onClick={() => navigate("/")}>Beranda</a></li>
+            <li><a onClick={() => navigate("/Profil")}>Profil Sekolah</a></li>
             <li>
               <details>
-                <summary>Ekstrakulikuler</summary>
+                <summary>Ekstrakurikuler</summary>
                 <ul className="p-2">
-                  <li>
-                    <a>...</a>
-                  </li>
-                  <li>
-                    <a>...</a>
-                  </li>
+                  <li><a>Pramuka</a></li>
+                  <li><a>Rohis</a></li>
                 </ul>
               </details>
             </li>
-            <li>
-              <a>Galeri</a>
-            </li>
+            <li><a>Galeri</a></li>
           </ul>
         </div>
-        <div className="navbar-end">
-          <a className="btn btn-primary">Sejarah SMK</a>
-        </div>
-      </section>
+      </nav>
+
       {/* Berita */}
-      <section className="container-berita p-5 mt-5">
-        <div className="title-berita">
-          <h1 className="text-3xl font-semibold text-center underline">
-            Berita Dan Informasi Sekolah
-          </h1>
-        </div>
-        <div className="content-card-berita justify-center flex mt-10 gap-5">
-          <div className="card-berita-container grid grid-cols-3 gap-5 justify-center">
-            <DisplayCardBerita />
-            <DisplayCardBerita />
-            <DisplayCardBerita />
-            <DisplayCardBerita />
-            <DisplayCardBerita />
-            <DisplayCardBerita />
+      <section className="container-berita p-5 mt-10">
+        <h1 className="text-3xl font-semibold text-center">
+          Berita Dan Informasi Sekolah
+        </h1>
+        <div className="content-card-berita flex justify-center mt-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://motostylerz.com/wp-content/uploads/2023/03/343a76ef-fefc-4dc5-a9a2-6ccd4e315586.jp
+            g"/>
+            <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://radarsukabumi.com/wp-content/uploads/2023/03/PT-DAM-SMKN-Tasikmalaya.jpg"/>
+            <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://asset-2.tstatic.net/priangan/foto/bank/images/cari-aman-jeu-honda.jpg"/>
           </div>
         </div>
       </section>
-      {/* Berita */}
-      <section className="container-berita p-5 mt-5">
-        <div className="title-berita">
-          <h1 className="text-3xl font-semibold text-center underline">
-            Galeri Sekolah / Galeri Acara
-          </h1>
-        </div>
-        <div className="content-card-berita items-center flex-col flex mt-10 gap-5">
-          <div className="card-berita-container grid grid-cols-3 gap-5 justify-center">
-            <DisplayCardGaleri />
-            <DisplayCardGaleri />
-            <DisplayCardGaleri />
+
+      {/* Galeri */}
+      <section className="container-galeri p-5 mt-10">
+        <h1 className="text-3xl font-semibold text-center">
+          Galeri Sekolah / Galeri Acara
+        </h1>
+        <div className="flex flex-col items-center mt-10 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s"/>
+            <DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s"/>
+            <DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s"/>
           </div>
-          <div className="bottom mt-5">
-            <button className="btn btn-primary">Selengkapnya</button>
-          </div>
+          <button className="btn bg-black text-white mt-5 hover:bg-gray-800 transition-transform hover:scale-105">
+            Selengkapnya
+          </button>
         </div>
       </section>
+
       {/* Statistik */}
-      <section className="container-statistik mt-10">
-        <div className="title-statistik">
-          <h1 className="text-3xl font-semibold text-center underline">
-            Data Statistik
-          </h1>
-        </div>
-        <div className="content-statistik w-full  mt-5">
-          <div className="card-statistik-container flex justify-center items-center grid grid-cols-4 gap-5 p-10">
-            <div className="statistik-siswa shadow-xl p-5">
-              <h1 className="font-bold text-sm">Jumlah Siswa</h1>
-              <h1 className="text-4xl font-bold">1500</h1>
-            </div>
-            <div className="statistik-guru shadow-xl p-5">
-              <h1 className="font-bold text-sm">Jumlah Guru</h1>
-              <h1 className="text-4xl font-bold">150</h1>
-            </div>
-            <div className="statistik-jurusan shadow-xl p-5">
-              <h1 className="font-bold text-sm">Jumlah Jurusan</h1>
-              <h1 className="text-4xl font-bold">5</h1>
-            </div>
-            <div className="statistik-romble shadow-xl p-5">
-              <h1 className="font-bold text-sm">Jumlah Romble</h1>
-              <h1 className="text-4xl font-bold">10</h1>
-            </div>
-          </div>
+      <section className="container-statistik mt-16 mb-50">
+        <h1 className="text-3xl font-semibold text-center">
+          Data Statistik
+        </h1>
+        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-8 px-5">
+          <Card jumlah="1500" nama="Jumlah Guru" />
+          <Card jumlah="5" nama="Jumlah Jurusan" />
+          <Card jumlah="1200" nama="Jumlah Siswa" />
+          <Card jumlah="40" nama="Jumlah Rombel" />
         </div>
       </section>
+
       {/* Footer */}
       <footer className="footer sm:footer-horizontal rounded-t-md bg-neutral text-neutral-content p-10">
         <aside>
