@@ -32,16 +32,8 @@ export default function ProfilSekolah() {
             >
               <li><a onClick={() => navigate("/")}>Beranda</a></li>
               <li><a onClick={() => navigate("/Profil")}>Profil Sekolah</a></li>
-              <li>
-                <details>
-                  <summary>Ekstrakurikuler</summary>
-                  <ul className="p-2">
-                    <li><a>Pramuka</a></li>
-                    <li><a>Rohis</a></li>
-                  </ul>
-                </details>
-              </li>
-              <li><a>Galeri</a></li>
+              <li><a onClick={() => navigate("/Ekstrakurikuler")}>Ekstrakurikuler</a></li>
+             <li><a onClick={() => navigate("/Galeri")}>Galeri</a></li>
             </ul>
           </div>
 
@@ -61,16 +53,8 @@ export default function ProfilSekolah() {
           <ul className="menu menu-horizontal px-1 font-medium">
             <li><a onClick={() => navigate("/")}>Beranda</a></li>
             <li><a onClick={() => navigate("/Profil")}>Profil Sekolah</a></li>
-            <li>
-              <details>
-                <summary>Ekstrakurikuler</summary>
-                <ul className="p-2">
-                  <li><a>Pramuka</a></li>
-                  <li><a>Rohis</a></li>
-                </ul>
-              </details>
-            </li>
-            <li><a>Galeri</a></li>
+            <li><a onClick={() => navigate("/Ekstrakurikuler")}>Ekstrakurikuler</a></li>
+            <li><a onClick={() => navigate("/Galeri")}>Galeri</a></li>
           </ul>
         </div>
 
@@ -145,7 +129,7 @@ export default function ProfilSekolah() {
                 <div className="collapse-title font-semibold text-lg">Visi</div>
                 <div className="collapse-content">
                   <p>
-                    "TERWUJUDNYA LULUSAN YANG CERDAS, AKTIF, KOMPETITIF, ADAPTIF, DAN PRODUKTIF BERLANDASKAN IMAN DAN TAKWA CAKAP BERIMTAK"
+                    "TERWUJUDNYA LULUSAN YANG CERDAS, AKTIF, KOMPETITIF, ADAPTIF, DAN PRODUKTIF BERLANDASKAN IMAN DAN TAKWA"
                   </p>
                 </div>
               </div>

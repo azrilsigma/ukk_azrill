@@ -4,6 +4,9 @@ import './index.css'
 import App from './App.jsx'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import ProfilSekolah from './ProfilSekolah.jsx'
+import Ekstrakurikuler from './Ekstrakurikuler.jsx'
+import Galeri from './Galeri.jsx'
+
 
 const router = createBrowserRouter ([{
   path: "/",
@@ -15,7 +18,12 @@ const router = createBrowserRouter ([{
   element: <ProfilSekolah/>,
 },
 {
-  
+  path: "/Ekstrakurikuler",
+  element: <Ekstrakurikuler/>,
+},
+{
+  path: "/Galeri",
+  element: <Galeri/>
 }
 ])
 createRoot(document.getElementById('root')).render(

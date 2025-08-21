@@ -70,16 +70,8 @@ export default function App() {
             >
               <li><a onClick={() => navigate("/")}>Beranda</a></li>
               <li><a onClick={() => navigate("/Profil")}>Profil Sekolah</a></li>
-              <li>
-                <details>
-                  <summary>Ekstrakurikuler</summary>
-                  <ul className="p-2">
-                    <li><a>Pramuka</a></li>
-                    <li><a>Rohis</a></li>
-                  </ul>
-                </details>
-              </li>
-              <li><a>Galeri</a></li>
+             <li><a onClick={() => navigate("/Ekstrakurikuler")}>Ekstrakurikuler</a></li>
+              <li><a onClick={() => navigate("/Galeri")}>Galeri</a></li>
             </ul>
           </div>
 
@@ -99,16 +91,8 @@ export default function App() {
           <ul className="menu menu-horizontal px-1 font-medium">
             <li><a onClick={() => navigate("/")}>Beranda</a></li>
             <li><a onClick={() => navigate("/Profil")}>Profil Sekolah</a></li>
-            <li>
-              <details>
-                <summary>Ekstrakurikuler</summary>
-                <ul className="p-2">
-                  <li><a>Pramuka</a></li>
-                  <li><a>Rohis</a></li>
-                </ul>
-              </details>
-            </li>
-            <li><a>Galeri</a></li>
+            <li><a onClick={() => navigate("/Ekstrakurikuler")}>Ekstrakurikuler</a></li>
+            <li><a onClick={() => navigate("/Galeri")}>Galeri</a></li>
           </ul>
         </div>
       </nav>
@@ -120,8 +104,7 @@ export default function App() {
         </h1>
         <div className="content-card-berita flex justify-center mt-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://motostylerz.com/wp-content/uploads/2023/03/343a76ef-fefc-4dc5-a9a2-6ccd4e315586.jp
-            g"/>
+            <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://assets.radartasik.id/main/2024/10/SMKN-4-tasikmalaya-raih-beasiswa-AHM.webp"/>
             <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://radarsukabumi.com/wp-content/uploads/2023/03/PT-DAM-SMKN-Tasikmalaya.jpg"/>
             <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://asset-2.tstatic.net/priangan/foto/bank/images/cari-aman-jeu-honda.jpg"/>
           </div>
