@@ -24,9 +24,9 @@ export default function App() {
 
   const Card = ({ jumlah = 0, nama }) => {
     return (
-      <div className="statistik-siswa shadow-lg p-5 rounded-xl bg-white hover:bg-gray-50 transition-all duration-300">
-        <h1 className="font-bold text-sm">{nama}</h1>
-        <h1 className="text-4xl font-bold text-black">{jumlah}</h1>
+      <div className="statistik-siswa shadow-lg p-5 rounded-xl bg-black  overflow-hidden hover:scale-105 transition-transform duration-300">
+        <h1 className="font-bold text-sm text-white">{nama}</h1>
+        <h1 className="text-4xl font-bold text-white">{jumlah}</h1>
       </div>
     );
   };
@@ -97,6 +97,30 @@ export default function App() {
         </div>
       </nav>
 
+       {/* Hero Section */}
+      <section>
+        <div
+          className="hero min-h-screen"
+          style={{
+            backgroundImage:
+              "url(https://i.ytimg.com/vi/WxxF-n4kZqE/hq720.jpg)",
+          }}
+        >
+          <div className="hero-overlay bg-opacity-60"></div>
+          <div className="hero-content text-neutral-content text-center">
+            <div className="max-w-md animate-fade-in">
+              <h1 className="mb-5 text-5xl font-bold drop-shadow-lg">
+                Selamat Datang
+              </h1>
+               <p className="mb-5 text-lg">
+                Di Website <br /> SMK Negeri 4 Tasikmalaya
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
       {/* Berita */}
       <section className="container-berita p-5 mt-10">
         <h1 className="text-3xl font-semibold text-center">
@@ -122,9 +146,13 @@ export default function App() {
             <DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s"/>
             <DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s"/>
           </div>
-          <button className="btn bg-black text-white mt-5 hover:bg-gray-800 transition-transform hover:scale-105">
-            Selengkapnya
-          </button>
+          <button 
+  onClick={() => navigate("/Galeri")} 
+  className="btn bg-black text-white mt-5 hover:bg-gray-800 transition-transform hover:scale-105"
+>
+  Selengkapnya
+</button>
+
         </div>
       </section>
 
@@ -133,7 +161,7 @@ export default function App() {
         <h1 className="text-3xl font-semibold text-center">
           Data Statistik
         </h1>
-        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-8 px-5">
+        <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-8 px-5 text-center">
           <Card jumlah="1500" nama="Jumlah Guru" />
           <Card jumlah="5" nama="Jumlah Jurusan" />
           <Card jumlah="1200" nama="Jumlah Siswa" />
@@ -141,61 +169,110 @@ export default function App() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="footer sm:footer-horizontal rounded-t-md bg-neutral text-neutral-content p-10">
-        <aside>
-          <img
-            src="https://lh6.googleusercontent.com/proxy/J0uUgN9rljxwFf9UmlAP1z5COJfb0t5Y5DMSdr5AhvayemVcRVMF8PAbUOEM-4nwGnCZsNm6Vy4X2ppOnx0SKyU"
-            alt="logo-smk-4-tasikmalaya"
-            className="w-20 h-20 rounded-full"
-          />
-          <p className="font-bold">
-            Smk Negeri 4 Tasikmalaya
-            <br />
-            Jl. Depok No. 1, Tasikmalaya
-            <br />
-            &copy; 2025 - All rights reserved - By PPLG
-          </p>
-        </aside>
-        <nav>
-          <h6 className="footer-title">Social</h6>
-          <div className="grid grid-flow-col gap-4">
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current"
-              >
-                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
-              </svg>
-            </a>
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current"
-              >
-                <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
-              </svg>
-            </a>
-            <a>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                className="fill-current"
-              >
-                <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
-              </svg>
-            </a>
-          </div>
-        </nav>
-      </footer>
+
+{/* Footer */}
+<footer className="footer sm:footer-horizontal rounded-t-md bg-neutral text-neutral-content p-10">
+  <aside>
+    <img
+      src="https://lh6.googleusercontent.com/proxy/J0uUgN9rljxwFf9UmlAP1z5COJfb0t5Y5DMSdr5AhvayemVcRVMF8PAbUOEM-4nwGnCZsNm6Vy4X2ppOnx0SKyU"
+      alt="logo-smk-4-tasikmalaya"
+      className="w-20 h-20 rounded-full mb-4"
+    />
+    <p className="font-bold leading-relaxed">
+      Smk Negeri 4 Tasikmalaya
+      <br />
+      Jl. Depok No. 1, Tasikmalaya
+      <br />
+      &copy; 2025 - All rights reserved - By PPLG
+    </p>
+  </aside>
+  <div className="flex flex-col items-center justify-center  gap-2">
+    <h6 className="footer-title mb-2">Lokasi</h6>
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.2131636317413!2d108.25189907411307!3d-7.3299399720880825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f59eeb6bda36f%3A0xa9e724a275da6c2d!2sSMK%20Negeri%204%20Tasikmalaya!5e0!3m2!1sid!2sid!4v1756781632047!5m2!1sid!2sid"
+      width="220"
+      height="160"
+      style={{ border: 0 }}
+      allowFullScreen=""
+      loading="lazy"
+      className="rounded-lg shadow-md"
+      title="Lokasi SMKN 4 Tasikmalaya"
+    ></iframe>
+  </div>
+  <nav>
+    <h6 className="footer-title mb-2">Social Media</h6>
+    <div className="grid grid-flow-col gap-4">
+      <a
+        href="https://twitter.com/smkn4tasik"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Twitter"
+        className="hover:text-blue-400 transition-colors"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          className="fill-current"
+        >
+          <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
+        </svg>
+      </a>
+      <a
+        href="https://www.youtube.com/@smkn4tasikmalaya"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="YouTube"
+        className="hover:text-red-500 transition-colors"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          className="fill-current"
+        >
+          <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path>
+        </svg>
+      </a>
+      <a
+        href="https://facebook.com/smkn4tasikmalaya"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Facebook"
+        className="hover:text-blue-600 transition-colors"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          className="fill-current"
+        >
+          <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path>
+        </svg>
+      </a>
+      <a
+        href="https://www.instagram.com/smkn4tasikmalaya"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        className="hover:text-pink-500 transition-colors"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          className="fill-current"
+        >
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.334 3.608 1.308.974.974 1.246 2.241 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.062 1.366-.334 2.633-1.308 3.608-.974.974-2.241 1.246-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.062-2.633-.334-3.608-1.308-.974-.974-1.246-2.241-1.308-3.608C2.175 15.647 2.163 15.267 2.163 12s.012-3.584.07-4.85c.062-1.366.334-2.633 1.308-3.608.974-.974 2.241-1.246 3.608-1.308C8.416 2.175 8.796 2.163 12 2.163zm0-2.163C8.741 0 8.332.013 7.052.072 5.771.131 4.659.363 3.678 1.344c-.981.981-1.213 2.093-1.272 3.374C2.013 5.668 2 6.077 2 12c0 5.923.013 6.332.072 7.613.059 1.281.291 2.393 1.272 3.374.981.981 2.093 1.213 3.374 1.272C8.332 23.987 8.741 24 12 24s3.668-.013 4.948-.072c1.281-.059 2.393-.291 3.374-1.272.981-.981 1.213-2.093 1.272-3.374.059-1.281.072-1.69.072-7.613 0-5.923-.013-6.332-.072-7.613-.059-1.281-.291-2.393-1.272-3.374-.981-.981-2.093-1.213-3.374-1.272C15.668.013 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a3.999 3.999 0 1 1 0-7.998 3.999 3.999 0 0 1 0 7.998zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/>
+        </svg>
+      </a>
+    </div>
+  </nav>
+</footer>
     </>
   );
 }
