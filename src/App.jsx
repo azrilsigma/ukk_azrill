@@ -113,7 +113,7 @@ export default function App() {
                 Selamat Datang
               </h1>
                <p className="mb-5 text-lg">
-                Di Website <br /> SMK Negeri 4 Tasikmalaya
+                Di Website Sekolah <br /> SMK Negeri 4 Tasikmalaya
               </p>
             </div>
           </div>
