@@ -27,6 +27,7 @@ export default function Galeri() {
               <li><a onClick={() => navigate("/Profil")}>Profil Sekolah</a></li>
               <li><a onClick={() => navigate("/Ekstrakurikuler")}>Ekstrakurikuler</a></li>
               <li><a onClick={() => navigate("/Galeri")}>Galeri</a></li>
+              <li><a onClick={() => navigate("/Kontak")}>Kontak</a></li>
             </ul>
           </div>
 
@@ -46,6 +47,7 @@ export default function Galeri() {
             <li><a onClick={() => navigate("/Profil")}>Profil Sekolah</a></li>
             <li><a onClick={() => navigate("/Ekstrakurikuler")}>Ekstrakurikuler</a></li>
             <li><a onClick={() => navigate("/Galeri")}>Galeri</a></li>
+            <li><a onClick={() => navigate("/Kontak")}>Kontak</a></li>
           </ul>
         </div>
       </nav>

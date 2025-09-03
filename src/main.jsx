@@ -6,6 +6,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import ProfilSekolah from './ProfilSekolah.jsx'
 import Ekstrakurikuler from './Ekstrakurikuler.jsx'
 import Galeri from './Galeri.jsx'
+import Kontak from './Kontak.jsx'
 import AOS from "aos";
 import "aos/dist/aos.css";
 
@@ -28,6 +29,10 @@ const router = createBrowserRouter ([{
 {
   path: "/Galeri",
   element: <Galeri/>
+},
+{
+  path: "Kontak",
+  element: <Kontak/>
 },
 ])
 createRoot(document.getElementById('root')).render(
