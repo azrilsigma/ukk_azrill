@@ -1,81 +1,74 @@
 import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 export default function App() {
   const navigate = useNavigate();
 
-  const DisplayCardBerita = ({ judul, deskripsi, foto }) => {
-    return (
-      <div className="card bg-base-100 w-96 shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
-        <figure>
-          <img src={foto} alt="Berita 1" className="rounded-t-xl" />
-        </figure>
-        <div className="card-body">
-          <h2 className="card-title">{judul}</h2>
-          <p className="line-clamp-3">{deskripsi}</p>
-          <div className="card-actions justify-end">
-            <button className="btn bg-black text-white btn-sm hover:bg-gray-800 transition-transform hover:scale-105">
-              Selengkapnya
-            </button>
-          </div>
+  useEffect(() => {
+    AOS.init({
+      duration: 1200,
+      once: true,
+      easing: "ease-in-out",
+    });
+  }, []);
+
+  const DisplayCardBerita = ({ judul, deskripsi, foto }) => (
+    <div
+      className="card bg-base-100 w-96 shadow-md hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1"
+    >
+      <figure>
+        <img src={foto} alt={judul} className="rounded-t-xl" />
+      </figure>
+      <div className="card-body">
+        <h2 className="card-title">{judul}</h2>
+        <p className="line-clamp-3">{deskripsi}</p>
+        <div className="card-actions justify-end">
+          <button className="btn bg-black text-white btn-sm hover:bg-gray-800 transition-transform hover:scale-105">
+            Selengkapnya
+          </button>
         </div>
       </div>
-    );
-  };
+    </div>
+  );
 
-  const Card = ({ jumlah = 0, nama }) => {
-    return (
-      <div className="statistik-siswa shadow-lg p-5 rounded-xl bg-black  overflow-hidden hover:scale-105 transition-transform duration-300">
-        <h1 className="font-bold text-sm text-white">{nama}</h1>
-        <h1 className="text-4xl font-bold text-white">{jumlah}</h1>
-      </div>
-    );
-  };
+  const Card = ({ jumlah = 0, nama }) => (
+    <div className="statistik-siswa shadow-lg p-5 rounded-xl bg-black overflow-hidden hover:scale-105 transition-transform duration-300">
+      <h1 className="font-bold text-sm text-white">{nama}</h1>
+      <h1 className="text-4xl font-bold text-white">{jumlah}</h1>
+    </div>
+  );
 
-  const DisplayCardGaleri = ({ Galeri }) => {
-    return (
-      <div className="bg-base-100 w-96 shadow-md rounded-xl overflow-hidden hover:scale-105 transition-transform duration-300">
-        <figure>
-          <img src={Galeri} alt="Galeri" className="w-full h-60 object-cover" />
-        </figure>
-      </div>
-    );
-  };
+  const DisplayCardGaleri = ({ Galeri }) => (
+    <div className="bg-base-100 w-96 shadow-md rounded-xl overflow-hidden hover:scale-105 transition-transform duration-300">
+      <figure>
+        <img src={Galeri} alt="Galeri" className="w-full h-60 object-cover" />
+      </figure>
+    </div>
+  );
 
   return (
     <>
       {/* Navbar */}
-      <nav className="navbar bg-base-100 shadow-md sticky top-0 z-50">
+      <nav className="navbar bg-base-100 shadow-md sticky top-0 z-50" data-aos="fade-down">
         <div className="navbar-start">
-          {/* Mobile Menu */}
           <div className="dropdown">
             <label tabIndex={0} className="btn btn-ghost lg:hidden">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-6 w-6"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h8m-8 6h16"
-                />
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2"
+                  d="M4 6h16M4 12h8m-8 6h16" />
               </svg>
             </label>
-            <ul
-              tabIndex={0}
-              className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow"
-            >
+            <ul tabIndex={0}
+              className="menu menu-sm dropdown-content bg-base-100 rounded-box mt-3 w-52 p-2 shadow">
               <li><a onClick={() => navigate("/")}>Beranda</a></li>
               <li><a onClick={() => navigate("/Profil")}>Profil Sekolah</a></li>
-             <li><a onClick={() => navigate("/Ekstrakurikuler")}>Ekstrakurikuler</a></li>
+              <li><a onClick={() => navigate("/Ekstrakurikuler")}>Ekstrakurikuler</a></li>
               <li><a onClick={() => navigate("/Galeri")}>Galeri</a></li>
             </ul>
           </div>
-
-          {/* Logo */}
           <img
             src="https://lh6.googleusercontent.com/proxy/J0uUgN9rljxwFf9UmlAP1z5COJfb0t5Y5DMSdr5AhvayemVcRVMF8PAbUOEM-4nwGnCZsNm6Vy4X2ppOnx0SKyU"
             alt="logo-smk-4-tasikmalaya"
@@ -85,8 +78,6 @@ export default function App() {
             SMK Negeri 4 Tasikmalaya
           </a>
         </div>
-
-        {/* Desktop Menu */}
         <div className="navbar-center hidden lg:flex">
           <ul className="menu menu-horizontal px-1 font-medium">
             <li><a onClick={() => navigate("/")}>Beranda</a></li>
@@ -97,7 +88,7 @@ export default function App() {
         </div>
       </nav>
 
-       {/* Hero Section */}
+      {/* Hero */}
       <section>
         <div
           className="hero min-h-screen"
@@ -105,101 +96,109 @@ export default function App() {
             backgroundImage:
               "url(https://i.ytimg.com/vi/WxxF-n4kZqE/hq720.jpg)",
           }}
+          data-aos="fade-zoom-in"
+          data-aos-delay="200"
         >
           <div className="hero-overlay bg-opacity-60"></div>
           <div className="hero-content text-neutral-content text-center">
-            <div className="max-w-md animate-fade-in">
-              <h1 className="mb-5 text-5xl font-bold drop-shadow-lg">
+            <div className="max-w-md">
+              <h1 className="mb-5 text-5xl font-bold drop-shadow-lg" data-aos="fade-down">
                 Selamat Datang
               </h1>
-               <p className="mb-5 text-lg">
-                Di Website <br /> SMK Negeri 4 Tasikmalaya
+              <p className="mb-5 text-lg" data-aos="fade-up" data-aos-delay="400">
+                Di Website Sekolah <br /> SMK Negeri 4 Tasikmalaya
               </p>
+              <button
+                onClick={() => navigate("/Profil")}
+                className="btn bg-black text-white mt-3 hover:bg-gray-800 transition-transform hover:scale-105"
+                data-aos="zoom-in-up" data-aos-delay="600"
+              >
+                Lihat Profil
+              </button>
             </div>
           </div>
         </div>
       </section>
 
-
       {/* Berita */}
       <section className="container-berita p-5 mt-10">
-        <h1 className="text-3xl font-semibold text-center">
+        <h1 className="text-3xl font-semibold text-center" data-aos="fade-up">
           Berita Dan Informasi Sekolah
         </h1>
         <div className="content-card-berita flex justify-center mt-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://assets.radartasik.id/main/2024/10/SMKN-4-tasikmalaya-raih-beasiswa-AHM.webp"/>
-            <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://radarsukabumi.com/wp-content/uploads/2023/03/PT-DAM-SMKN-Tasikmalaya.jpg"/>
-            <DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://asset-2.tstatic.net/priangan/foto/bank/images/cari-aman-jeu-honda.jpg"/>
+            <div data-aos="fade-right"><DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://assets.radartasik.id/main/2024/10/SMKN-4-tasikmalaya-raih-beasiswa-AHM.webp" /></div>
+            <div data-aos="fade-up" data-aos-delay="200"><DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://radarsukabumi.com/wp-content/uploads/2023/03/PT-DAM-SMKN-Tasikmalaya.jpg" /></div>
+            <div data-aos="fade-left" data-aos-delay="400"><DisplayCardBerita judul="Berita Hari ini" deskripsi="SMKN 4 Tasikmalaya" foto="https://asset-2.tstatic.net/priangan/foto/bank/images/cari-aman-jeu-honda.jpg" /></div>
           </div>
         </div>
       </section>
 
       {/* Galeri */}
       <section className="container-galeri p-5 mt-10">
-        <h1 className="text-3xl font-semibold text-center">
+        <h1 className="text-3xl font-semibold text-center" data-aos="fade-up">
           Galeri Sekolah / Galeri Acara
         </h1>
         <div className="flex flex-col items-center mt-10 gap-5">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s"/>
-            <DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s"/>
-            <DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s"/>
+            <div data-aos="zoom-in"><DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s" /></div>
+            <div data-aos="zoom-in" data-aos-delay="200"><DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s" /></div>
+            <div data-aos="zoom-in" data-aos-delay="400"><DisplayCardGaleri Galeri="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXKc2lhfkSb9EF7hCSkFotpgJGisfLD0PeEw&s" /></div>
           </div>
-          <button 
-  onClick={() => navigate("/Galeri")} 
-  className="btn bg-black text-white mt-5 hover:bg-gray-800 transition-transform hover:scale-105"
->
-  Selengkapnya
-</button>
-
+          <button
+            onClick={() => navigate("/Galeri")}
+            className="btn bg-black text-white mt-5 hover:bg-gray-800 transition-transform hover:scale-105"
+            data-aos="fade-up"
+            data-aos-delay="600"
+          >
+            Selengkapnya
+          </button>
         </div>
       </section>
 
       {/* Statistik */}
       <section className="container-statistik mt-16 mb-50">
-        <h1 className="text-3xl font-semibold text-center">
+        <h1 className="text-3xl font-semibold text-center" data-aos="fade-up">
           Data Statistik
         </h1>
         <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-8 px-5 text-center">
-          <Card jumlah="1500" nama="Jumlah Guru" />
-          <Card jumlah="5" nama="Jumlah Jurusan" />
-          <Card jumlah="1200" nama="Jumlah Siswa" />
-          <Card jumlah="40" nama="Jumlah Rombel" />
+          <div data-aos="flip-left"><Card jumlah="1500" nama="Jumlah Guru" /></div>
+          <div data-aos="flip-left" data-aos-delay="200"><Card jumlah="5" nama="Jumlah Jurusan" /></div>
+          <div data-aos="flip-left" data-aos-delay="400"><Card jumlah="1200" nama="Jumlah Siswa" /></div>
+          <div data-aos="flip-left" data-aos-delay="600"><Card jumlah="40" nama="Jumlah Rombel" /></div>
         </div>
       </section>
 
-
-{/* Footer */}
-<footer className="footer sm:footer-horizontal rounded-t-md bg-neutral text-neutral-content p-10">
-  <aside>
-    <img
-      src="https://lh6.googleusercontent.com/proxy/J0uUgN9rljxwFf9UmlAP1z5COJfb0t5Y5DMSdr5AhvayemVcRVMF8PAbUOEM-4nwGnCZsNm6Vy4X2ppOnx0SKyU"
-      alt="logo-smk-4-tasikmalaya"
-      className="w-20 h-20 rounded-full mb-4"
-    />
-    <p className="font-bold leading-relaxed">
-      Smk Negeri 4 Tasikmalaya
-      <br />
-      Jl. Depok No. 1, Tasikmalaya
-      <br />
-      &copy; 2025 - All rights reserved - By PPLG
-    </p>
-  </aside>
-  <div className="flex flex-col items-center justify-center  gap-2">
-    <h6 className="footer-title mb-2">Lokasi</h6>
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.2131636317413!2d108.25189907411307!3d-7.3299399720880825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f59eeb6bda36f%3A0xa9e724a275da6c2d!2sSMK%20Negeri%204%20Tasikmalaya!5e0!3m2!1sid!2sid!4v1756781632047!5m2!1sid!2sid"
-      width="220"
-      height="160"
-      style={{ border: 0 }}
-      allowFullScreen=""
-      loading="lazy"
-      className="rounded-lg shadow-md"
-      title="Lokasi SMKN 4 Tasikmalaya"
-    ></iframe>
-  </div>
-  <nav>
+      {/* Footer */}
+      <footer className="footer sm:footer-horizontal rounded-t-md bg-neutral text-neutral-content p-10" data-aos="fade-up">
+        <aside>
+          <img
+            src="https://lh6.googleusercontent.com/proxy/J0uUgN9rljxwFf9UmlAP1z5COJfb0t5Y5DMSdr5AhvayemVcRVMF8PAbUOEM-4nwGnCZsNm6Vy4X2ppOnx0SKyU"
+            alt="logo-smk-4-tasikmalaya"
+            className="w-20 h-20 rounded-full mb-4"
+          />
+          <p className="font-bold leading-relaxed">
+            Smk Negeri 4 Tasikmalaya
+            <br />
+            Jl. Depok No. 1, Tasikmalaya
+            <br />
+            &copy; 2025 - All rights reserved - By PPLG
+          </p>
+        </aside>
+        <div className="flex flex-col items-center justify-center gap-2" data-aos="fade-left">
+          <h6 className="footer-title mb-2">Lokasi</h6>
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3957.2131636317413!2d108.25189907411307!3d-7.3299399720880825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e6f59eeb6bda36f%3A0xa9e724a275da6c2d!2sSMK%20Negeri%204%20Tasikmalaya!5e0!3m2!1sid!2sid!4v1756781632047!5m2!1sid!2sid"
+            width="220"
+            height="160"
+            style={{ border: 0 }}
+            allowFullScreen=""
+            loading="lazy"
+            className="rounded-lg shadow-md"
+            title="Lokasi SMKN 4 Tasikmalaya"
+          ></iframe>
+        </div>
+        <nav>
     <h6 className="footer-title mb-2">Social Media</h6>
     <div className="grid grid-flow-col gap-4">
       <a
@@ -272,7 +271,7 @@ export default function App() {
       </a>
     </div>
   </nav>
-</footer>
+      </footer>
     </>
   );
 }
